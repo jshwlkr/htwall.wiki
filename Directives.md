@@ -26,7 +26,7 @@ Blocks attempts of the type "\=\\".
 Block attempts at sql injection of the kind "x=y", with x and y being some kind of integer. Would block any attempt at something similar in legitimate content.
 
      RewriteCond %{QUERY_STRING} \*
-Blocks any use of the "*" character. May be a little extreme in some instances, but prevents a large range of sql injections. Though, this will cause problems if you're trying to use the "*" legitimately via plain text.
+Blocks any use of the "\*" character. May be a little extreme in some instances, but prevents a large range of sql injections. Though, this will cause problems if you're trying to use the "*" legitimately via plain text.
 
 
     RewriteCond %{QUERY_STRING} (<script>|%3Cscript%3E)
