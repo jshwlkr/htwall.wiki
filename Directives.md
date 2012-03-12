@@ -1,3 +1,6 @@
+Experiencing Markdown issues \(don't copy and paste anything from the wiki directly\), explanations are good, but code is a little wonky is some places . 
+
+
     <Files .htaccess>
     Order Allow,Deny
     Deny from all
