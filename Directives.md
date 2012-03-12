@@ -29,7 +29,7 @@ Block attempts at sql injection of the kind "x=y", with x and y being some kind 
 Block queries of the kind "user char(x)" and their variations. Would block something similar in legitimate content.
 
      RewriteCond %{QUERY_STRING} \*
-Blocks any use of the "*" character. May be a little extreme in some instances, but prevents a large range of sql injections. Though, this will cause problems if you're trying to use the "*" legitimately via plain text.
+Blocks any use of the "\*" character. May be a little extreme in some instances, but prevents a large range of sql injections. Though, this will cause problems if you're trying to use the "\*" legitimately via plain text.
 
     RewriteCond %{QUERY_STRING} (length\(.*\)|length%28.*%29|len\(.*\)|len%28.*%29)
 Block queries of the kinf "length(x)" or "len(x)" and their variations. Would block something similar in legitimate content.
@@ -38,4 +38,4 @@ Block queries of the kinf "length(x)" or "len(x)" and their variations. Would bl
 Blanket rule for various sql injections. These can be hard to target, as they tend to be common words, but I've seen a lot of strange capitilization that is easily targeted (so make sure not to use the "NC" tag). I suspect this happens because of some widely distributed injection script with lazy capitilization, so the effectiveness of this rule may be temporary.
 
     RewriteCond %{QUERY_STRING} (<script>|%3Cscript%3E)
-Block attempts at injecting javascript via the "<script>" element. If you attempt to write some kind of article using with a plain text encoded "<script>" element you may have difficulties with your content.
+Block attempts at injecting javascript via the "\<script>" element. If you attempt to write some kind of article using with a plain text encoded "\<script>" element you may have difficulties with your content.
