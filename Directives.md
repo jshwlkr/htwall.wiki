@@ -31,3 +31,19 @@ Blocks attempts of the type "\\=\\\\".
     RewriteCond %{QUERY_STRING} ([0-9]\s*?=\s*?[0-9]|[0-9]\s*?%3D\s*?[0-9])
 
 Block attempts at sql injection of the kind "x=y", with x and y being some kind of integer. Would block any attempt at something similar in legitimate content.
+
+    RewriteCond %{QUERY_STRING} \*
+
+Blocks any use of the "\*" character. May be a little extreme in some instances, but prevents a large range of sql injections. Though, this will cause problems if you're trying to use the "\*" legitimately via plain text.
+
+    RewriteCond %{QUERY_STRING} (aND|SELECT|XoR)
+
+Blanket rule for various sql injections. These can be hard to target, as they tend to be common words, but I've seen a lot of strange capitilization that is easily targeted (so make sure not to use the "NC" tag). I suspect this happens because of some widely distributed injection script with lazy capitilization, so the effectiveness of this rule may be temporary.
+
+    RewriteCond %{QUERY_STRING} (<script>|%3Cscript%3E)
+
+Block attempts at injecting javascript via the "\<script\>" element. If you attempt to write some kind of article using with a plain text encoded "\<script\>" element you may have difficulties with your content.
+
+    RedirectMatch 403 /\\.(svn|git|hg|bzr|cvs)(/|$)
+
+Block attempts at version control repositories and their contents. (Be aware that this blocks access to both the repository and it's contents, there are other expressions circulating that only block access to the repository but not the contents. Be sure you're using something of this form if you're using version control.) Feel free to delete out extensions for systems that you're not using.
