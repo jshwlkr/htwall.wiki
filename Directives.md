@@ -32,6 +32,10 @@ Blocks attempts of the type "\\=\\\\".
 
 Block attempts at sql injection of the kind "x=y", with x and y being some kind of integer. Would block any attempt at something similar in legitimate content.
 
+    RewriteCond %{QUERY_STRING} (user%2Bchar%28[0-9]*%29|user%2Bchar\([0-9]*\)|user\+char\([0-9]*\)|user\schar\([0-9]*\)|user%2520char\([0-9]*\)|user%20char\([0-9]*\))
+
+Block queries of the kind "user char(x)" and their variations. Would block something similar in legitimate content.
+
     RewriteCond %{QUERY_STRING} \*
 
 Blocks any use of the "\*" character. May be a little extreme in some instances, but prevents a large range of sql injections. Though, this will cause problems if you're trying to use the "\*" legitimately via plain text.
