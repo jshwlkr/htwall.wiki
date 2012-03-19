@@ -5,7 +5,7 @@
 
 Denies outside access to the .htaccess file itself.  Should always be in your .htaccess file.
 
-   IndexIgnore *
+    IndexIgnore *
 
 Disables direct browsing of directories.  Not necesasrily crucial, but more often then not you want to disable directory browsing.
 
