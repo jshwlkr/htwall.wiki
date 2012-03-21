@@ -1,3 +1,5 @@
+It seems these particular regular expressions are very good at finding bugs in GitHub's markdown, take the code blocks with a grain of salt and refer to the actual file when in doubt.
+
     <Files .htaccess>
     Order Allow,Deny
     Deny from all
@@ -7,21 +9,23 @@ Denies outside access to the .htaccess file itself.  Should always be in your .h
 
     IndexIgnore *
 
-Disables direct browsing of directories.  Not necesasrily crucial, but more often then not you want to disable directory browsing.
+Disables direct browsing of directories.  Not always crucial, but more often then not you want to disable directory browsing.
 
     RewriteCond %{QUERY_STRING} (environ(?!ment)|localhost|mosconfig)
     RewriteCond %{QUERY_STRING} (menu|mod|path|tag)\=\.?/?
     RewriteCond %{QUERY_STRING} boot\.ini
+    RewriteCond %{QUERY_STRING} echo.*kae
+    RewriteCond %{QUERY_STRING} (length\(.*\)|length%28.*%29|len\(.*\)|len%28.*%29)
 
-Block attempts with the phrases "environ" (but not "environment"), "localhost", etc. If you attempt to write some kind of article, blog post, comment, etc with these words in the body or title you may have difficulties submitting or viewing your content. These largely block malisicous attempts at scanning your web environemnt.
+Block attempts with the phrases "environ" (but not "environment"), "localhost", etc. If you attempt to write some kind of article, blog post, comment, etc with these words in the body or title you may have difficulties submitting or viewing your content. These largely block malisicous attempts at scanning your web environment. Blocked urls are of the type example.com/?menu=./, example.com/?boot.ini, and example.com/?length(x).
 
     RewriteCond %{QUERY_STRING} \.\./
 
-Block attempts at mucking around in your directories. Trying to post some kind of directory structure via plain text might meet with failure.
+Block attempts at mucking around in your directories. Trying to post some kind of directory structure via plain text might meet with failure. Blocked urls would include something of the kind example.com/?../../../.
 
-    RewriteCond %{QUERY_STRING} (\=\\%27$|\=\\\'$)
+     RewriteCond %{QUERY_STRING} (\\\s*?=\s*?\\\\|%5C(%20)*?%3D(%20)*?%5C%5C) [NC,OR]
 
-Blocks attempts of the type "\\=\\\\".
+Blocks attempts of the type "\\=\\\\" and it's variants. This is largely used for probing to test if a system is vulnerable. Blocked urls look like example.com/?\\=\\\\.
 
     RewriteCond %{QUERY_STRING} (\'[0-9]\'\s*?=\s*?\'[0-9]\'|\'[0-9]\'\s*?%3D\s*?\'[0-9]\')
     RewriteCond %{QUERY_STRING} ([0-9]\s*?=\s*?[0-9]|[0-9]\s*?%3D\s*?[0-9])
