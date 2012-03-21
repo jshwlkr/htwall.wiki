@@ -30,11 +30,11 @@ Blocks attempts of the type "\\=\\\\" and it's variants. This is largely used fo
     RewriteCond %{QUERY_STRING} (\'[0-9]\'\s*?=\s*?\'[0-9]\'|\'[0-9]\'\s*?%3D\s*?\'[0-9]\')
     RewriteCond %{QUERY_STRING} ([0-9]\s*?=\s*?[0-9]|[0-9]\s*?%3D\s*?[0-9])
 
-Block attempts at sql injection of the kind "x=y", with x and y being some kind of integer. Would block any attempt at something similar in legitimate content.
+Block attempts at sql injection testing of the kind "x=y" (and the "'x'='y'" variant), with x and y being some kind of integer. Would block any attempt at something similar in legitimate content. Blocked urls might include example.com/?0=9 or example.com/?'0'='9'.
 
     RewriteCond %{QUERY_STRING} (user%2Bchar%28[0-9]*%29|user%2Bchar\([0-9]*\)|user\+char\([0-9]*\)|user\schar\([0-9]*\)|user%2520char\([0-9]*\)|user%20char\([0-9]*\))
 
-Block queries of the kind "user char(x)" and their variations. Would block something similar in legitimate content.
+Block queries of the kind "user char(x)" and their variations (specifically "user+char(x)") where x is some integer. Would block something similar in legitimate content. Blocked urls would resemble example.com/?user char(9).
 
     RewriteCond %{QUERY_STRING} \*
 
@@ -46,8 +46,8 @@ Blanket rule for various sql injections. These can be hard to target, as they te
 
     RewriteCond %{QUERY_STRING} (<script>|%3Cscript%3E)
 
-Block attempts at injecting javascript via the "\<script\>" element. If you attempt to write some kind of article using with a plain text encoded "\<script\>" element you may have difficulties with your content.
+Block attempts at injecting javascript via the "\<script\>" element. If you attempt to write some kind of article using with a plain text encoded "\<script\>" element you may have difficulties with your content. Blocked urls would resemble example.com/?<script>.
 
-    RedirectMatch 403 /\\.(svn|git|hg|bzr|cvs)(/|$)
+    RedirectMatch 403 /\..*$
 
-Block attempts at version control repositories and their contents. (Be aware that this blocks access to both the repository and it's contents, there are other expressions circulating that only block access to the repository but not the contents. Be sure you're using something of this form if you're using version control.) Feel free to delete out extensions for systems that you're not using.
+Block attempts at hidden files and version control repositories (and their contents). (Be aware that this blocks access to both the repository and it's contents, there are other expressions circulating that only block access to the repository but not the contents. Be sure you're using something of this form if you're using version control.) Blocked urls would resemble example.com/?.hg/.
