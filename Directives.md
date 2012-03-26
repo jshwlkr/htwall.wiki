@@ -46,7 +46,7 @@ Blanket rule for various sql injections. These can be hard to target, as they te
 
     RewriteCond %{QUERY_STRING} (<script>|%3Cscript%3E)
 
-Block attempts at injecting javascript via the "\<script\>" element. If you attempt to write some kind of article using with a plain text encoded "\<script\>" element you may have difficulties with your content. Blocked urls would resemble example.com/?<script>.
+Block attempts at injecting javascript via the "\<script\>" element. If you attempt to write some kind of article using with a plain text encoded "\<script\>" element you may have difficulties with your content. Blocked urls would resemble example.com/?\<script\>.
 
     RedirectMatch 403 /\..*$
 
