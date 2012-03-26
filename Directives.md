@@ -48,6 +48,14 @@ Blanket rule for various sql injections. These can be hard to target, as they te
 
 Block attempts at injecting javascript via the "\<script\>" element. If you attempt to write some kind of article using with a plain text encoded "\<script\>" element you may have difficulties with your content. Blocked urls would resemble example.com/?\<script\>.
 
+    RedirectMatch 403 (https?|ftp|php)\://
+
+Block attempts at referencing various protocols. Blocked urls would resemble example.com/?http:// or example.com/?php://, etc.
+
+    RedirectMatch 403 /(cgi|https?|ima|ucp)/
+
+Similar to the previous. Blocker urls resemble example.com/?/http/ or example.com/?/cgi/, etc.
+
     RedirectMatch 403 /\..*$
 
 Block attempts at hidden files and version control repositories (and their contents). (Be aware that this blocks access to both the repository and it's contents, there are other expressions circulating that only block access to the repository but not the contents. Be sure you're using something of this form if you're using version control.) Blocked urls would resemble example.com/?.hg/.
