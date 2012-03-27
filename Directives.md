@@ -36,9 +36,9 @@ Block attempts at sql injection testing of the kind "x=y" (and the "'x'='y'" var
 
 Block queries of the kind "user char(x)" and their variations (specifically "user+char(x)") where x is some integer. Would block something similar in legitimate content. Blocked urls would resemble example.com/?user char(9).
 
-    RewriteCond %{QUERY_STRING} \*
+    RewriteCond %{QUERY_STRING} (\*|\[|\]|\:) [NC,OR]
 
-Blocks any use of the "\*" character. May be a little extreme in some instances, but prevents a large range of sql injections. Though, this will cause problems if you're trying to use the "\*" legitimately via plain text.
+Blocks any use of the "\*", "[", "]", and ":" character. May be a little extreme in some instances, but prevents a large range of sql injections and attempts at injection scanning. Though, this could cause problems if you're trying to use the characters legitimately via plain text.
 
     RewriteCond %{QUERY_STRING} (aND|SELECT|XoR)
 
@@ -55,6 +55,22 @@ Block attempts at referencing various protocols. Blocked urls would resemble exa
     RedirectMatch 403 /(cgi|https?|ima|ucp)/
 
 Similar to the previous. Blocker urls resemble example.com/?/http/ or example.com/?/cgi/, etc.
+
+     RedirectMatch 403 \.(cgi|asp|aspx|cfg|dll|exe|jsp|mdb|sql|ini|rar)$
+
+Block access to specific file types. Blocked urls include example.com/?file.cgi, etc.
+
+    RedirectMatch 403 /(contac(?!t)|fpw|install|pingserver|trackback)\.php
+
+Block access to specifically named php files (contac.php is blocked, but not contact.php). Some of these may be legitimate pages (trackback.php for example) and you may want to delete them from the statement. This particular rule can be somewhat temporary, it could be that sometimes you want to block a page and sometimes you don't (install.php, for example, might not be something you want to allow access to after it has served it's purpose). Additionally this statement is based on the popularity of certain naming conventions and trends, it's effectiveness might be minimal or even nonexistent. Blocked urls include example.com/?fpw.php, etc.
+
+    RedirectMatch 403 (base64|crossdomain|localhost|wwwroot)
+
+Block access to certain questionable phrases, usually used to probe your system. Blocked urls are of the type example.com/?base64, etc.
+
+    RedirectMatch 403 (eval\(|\_vti\_|\(null\))
+
+Similar to the previous, but a little more javascript flavored. Block urls of the type example.com/?eval(, example.com/?_vti_, example.com/?(null).
 
     RedirectMatch 403 /\..*$
 
