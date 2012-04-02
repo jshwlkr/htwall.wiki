@@ -36,7 +36,7 @@ Block attempts at sql injection testing of the kind "x=y" (and the "'x'='y'" var
 
 Block queries of the kind "user char(x)" and their variations (specifically "user+char(x)") where x is some integer. Would block something similar in legitimate content. Blocked urls would resemble example.com/?user char(9).
 
-    RewriteCond %{QUERY_STRING} (\*|\[|\]|\:) [NC,OR]
+    RewriteCond %{QUERY_STRING} (\*|\[|\]|:|\^|%5B|%5D|%3A|%5E) [NC,OR]
 
 Blocks any use of the "\*", "[", "]", and ":" character. May be a little extreme in some instances, but prevents a large range of sql injections and attempts at injection scanning. Though, this could cause problems if you're trying to use the characters legitimately via plain text.
 
