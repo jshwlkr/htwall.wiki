@@ -36,13 +36,17 @@ Block attempts at sql injection testing of the kind "x=y" (and the "'x'='y'" var
 
 Block queries of the kind "user char(x)" and their variations (specifically "user+char(x)") where x is some integer. Would block something similar in legitimate content. Blocked urls would resemble example.com/?user char(9).
 
+    RewriteCond %{QUERY_STRING} (group_concat\(.*\)|group_concat%28.*%29|version\(.*\)|version%28.*%29|database\(.*\)|database%28.*%29)
+
+Blocks a series of functions that people shouldn't be poking at.
+
     RewriteCond %{QUERY_STRING} (\*|\[|\]|:|\^|%5B|%5D|%3A|%5E) [NC,OR]
 
 Blocks any use of the "\*", "[", "]", and ":" character. May be a little extreme in some instances, but prevents a large range of sql injections and attempts at injection scanning. Though, this could cause problems if you're trying to use the characters legitimately via plain text.
 
-    RewriteCond %{QUERY_STRING} (aND|SELECT|XoR)
+    RewriteCond %{QUERY_STRING} (aND|SELECT|XoR|SeAo1)
 
-Blanket rule for various sql injections. These can be hard to target, as they tend to be common words, but I've seen a lot of strange capitilization that is easily targeted (so make sure not to use the "NC" tag). I suspect this happens because of some widely distributed injection script with lazy capitilization, so the effectiveness of this rule may be temporary.
+Blanket rule for various sql injections. These can be hard to target, as they tend to be common words, but I've seen a lot of strange capitilization that is easily targeted (so make sure not to use the "NC" tag). I suspect this happens because of some widely distributed injection script with lazy capitilization, so the effectiveness of this rule may be temporary. "SeAo1" is a small exception as I have no idea what it actually does (if anything, I suspect it is only some dummy text attached to injections, but we can still block it).
 
     RewriteCond %{QUERY_STRING} (<script>|%3Cscript%3E)
 
