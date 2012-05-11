@@ -1,4 +1,4 @@
-Experiencing Markdown issues, don't copy and paste anything from the wiki directly. Explanations are good, but code is a little wonky is some places . 
+Experiencing Markdown issues, don't copy and paste anything from the wiki directly. Explanations are still good, but regular expressions are little wonky is some places. 
 
 
     <Files .htaccess>
@@ -14,9 +14,10 @@ Automatically changes the permissions on your .htaccess file.  This rule isn't n
 Disables direct browsing of directories.  Not necesasrily crucial, but more often then not you want to disable directory browsing.
 
     RewriteCond %{QUERY_STRING} (environ(?!ment)|localhost|mosconfig)
+    RewriteCond %{QUERY_STRING} (menu|mod|path|tag)\=\.?/?
     RewriteCond %{QUERY_STRING} (etc/passwd|etc%2Fpasswd) 
     RewriteCond %{QUERY_STRING} boot\.ini
-Block attempts with the phrases "environ" (but not "environment"), "localhost", "msconfig", "etc/passwd", and "boot.ini". If you attempt to write some kind of article, blog post, comment, etc with these words in the body or title you may have difficulties submitting or viewing your content.
+Block attempts with the phrases "environ" (but not "environment"), "localhost", etc. If you attempt to write some kind of article, blog post, comment, etc with these words in the body or title you may have difficulties submitting or viewing your content. These largely block malisicous attempts at scanning your web environemnt.
 
     RewriteCond %{QUERY_STRING} \.\./
 Block attempts at mucking around in your directories. Trying to post some kind of directory structure via plain text might meet with failure.
@@ -37,8 +38,8 @@ Blocks any use of the "\*" character. May be a little extreme in some instances,
     RewriteCond %{QUERY_STRING} (length\(.*\)|length%28.*%29|len\(.*\)|len%28.*%29)
 Block queries of the kinf "length(x)" or "len(x)" and their variations. Would block something similar in legitimate content.
 
-    RewriteCond %{QUERY_STRING} (aND|SELECT|XoR)
-Blanket rule for various sql injections. These can be hard to target, as they tend to be common words, but I've seen a lot of strange capitilization that is easily targeted (so make sure not to use the "NC" tag). I suspect this happens because of some widely distributed injection script with lazy capitilization, so the effectiveness of this rule may be temporary.
+    RewriteCond %{QUERY_STRING} (aND|SELECT|XoR|SeAo1)
+Blanket rule for various sql injections. These can be hard to target, as they tend to be common words, but I've seen a lot of strange capitilization that is easily targeted (so make sure not to use the "NC" tag). I suspect this happens because of some widely distributed injection script with lazy capitilization, so the effectiveness of this rule may be temporary. "SeAo1" is a small exception, as I have no idea what it is (if anything) but seems to be dummy text attached to various injection attempts.
 
     RewriteCond %{QUERY_STRING} (<script>|%3Cscript%3E)
 Block attempts at injecting javascript via the "\<script>" element. If you attempt to write some kind of article using with a plain text encoded "\<script>" element you may have difficulties with your content.
