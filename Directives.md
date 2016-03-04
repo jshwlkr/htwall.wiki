@@ -17,7 +17,7 @@ Disables direct browsing of directories.  Not always crucial, but more often the
     RewriteCond %{QUERY_STRING} echo.*kae
     RewriteCond %{QUERY_STRING} (length\(.*\)|length%28.*%29|len\(.*\)|len%28.*%29)
 
-Block attempts with the phrases "environ" (but not "environment"), "localhost", etc. If you attempt to write some kind of article, blog post, comment, etc with these words in the body or title you may have difficulties submitting or viewing your content. These largely block malisicous attempts at scanning your web environment. Blocked urls are of the type example.com/?menu=./, example.com/?boot.ini, and example.com/?length(x).
+Block attempts with the phrases "environ" (but not "environment"), "localhost", etc. If you attempt to write some kind of article, blog post, comment, etc with these words in the body or title you may have difficulties submitting or viewing your content. These largely block malicious attempts at scanning your web environment. Blocked urls are of the type example.com/?menu=./, example.com/?boot.ini, and example.com/?length(x).
 
     RewriteCond %{QUERY_STRING} \.\./
 
@@ -46,7 +46,7 @@ Blocks any use of the "\*", "[", "]", and ":" character. May be a little extreme
 
     RewriteCond %{QUERY_STRING} (aND|SELECT|XoR|SeAo1)
 
-Blanket rule for various sql injections. These can be hard to target, as they tend to be common words, but I've seen a lot of strange capitilization that is easily targeted (so make sure not to use the "NC" tag). I suspect this happens because of some widely distributed injection script with lazy capitilization, so the effectiveness of this rule may be temporary. "SeAo1" is a small exception as I have no idea what it actually does (if anything, I suspect it is only some dummy text attached to injections, but we can still block it).
+Blanket rule for various sql injections. These can be hard to target, as they tend to be common words, but I've seen a lot of strange capitalization that is easily targeted (so make sure not to use the "NC" tag). I suspect this happens because of some widely distributed injection script with lazy capitalization, so the effectiveness of this rule may be temporary. "SeAo1" is a small exception as I have no idea what it actually does (if anything, I suspect it is only some dummy text attached to injections, but we can still block it).
 
     RewriteCond %{QUERY_STRING} (<script>|%3Cscript%3E)
 
